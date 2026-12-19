@@ -1,0 +1,247 @@
+[
+  {
+    "question": "还没到入住时间能先放行李吗？要在哪里办，几点取走？",
+    "prior": false,
+    "expected": "免费寄存。入住前存取地点和最晚取件须核实，常规入住15:00后。",
+    "expectedIds": [
+      "P03",
+      "P01"
+    ],
+    "sourceUrls": [
+      "https://hotels.ctrip.com/hotels/124576571.html",
+      "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel-banov-townscape-wuhan/"
+    ]
+  },
+  {
+    "question": "那退了房也能存到晚上吗？",
+    "prior": true,
+    "expected": "寄存列为免费，退房后的适用范围及取件时限需确认。",
+    "expectedIds": [
+      "P03"
+    ],
+    "sourceUrls": [
+      "https://hotels.ctrip.com/hotels/124576571.html",
+      "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel-banov-townscape-wuhan/"
+    ]
+  },
+  {
+    "question": "早饭得去几楼，九点半过去还来得及吗？",
+    "prior": false,
+    "expected": "09:30 在早餐时段内，周中07:00–10:00，周末延至10:30。地点请向酒店确认。",
+    "expectedIds": [
+      "P05"
+    ],
+    "sourceUrls": [
+      "https://hotels.ctrip.com/hotels/124576571.html",
+      "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel-banov-townscape-wuhan/"
+    ]
+  },
+  {
+    "question": "我订的房间已经含早了么，还是要另外付费？",
+    "prior": true,
+    "expected": "看预订方案，加购按菜品计价。",
+    "expectedIds": [
+      "P06"
+    ],
+    "sourceUrls": [
+      "https://hotels.ctrip.com/hotels/124576571.html",
+      "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel-banov-townscape-wuhan/"
+    ]
+  },
+  {
+    "question": "能帮我确认一下轮椅怎么走吗？今天电梯可用吗？",
+    "prior": false,
+    "expected": "平台电梯信息有差异，轮椅、电梯状态和无障碍路线均需核实。",
+    "expectedIds": [
+      "P10"
+    ],
+    "sourceUrls": [
+      "https://hotels.ctrip.com/hotels/124576571.html",
+      "https://www.expedia.com/Wuhan-Hotels-Hotel-Banov-Townscape-Wuhan.h124833347.Hotel-Information"
+    ]
+  },
+  {
+    "question": "想洗衣服，烘干机在几层，晚上十点半还能用吗？",
+    "prior": false,
+    "expected": "有收费洗衣，烘干机和22:30可用性未确认。",
+    "expectedIds": [
+      "P09"
+    ],
+    "sourceUrls": [
+      "https://hotels.ctrip.com/hotels/124576571.html",
+      "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel-banov-townscape-wuhan/"
+    ]
+  },
+  {
+    "question": "叫网约车在哪儿上车？去天河机场有接驳车吗？",
+    "prior": false,
+    "expected": "平台有叫车服务，请核实上车点。Trip.com注明无机场接送。",
+    "expectedIds": [
+      "P12",
+      "P13"
+    ],
+    "sourceUrls": [
+      "https://hotels.ctrip.com/hotels/124576571.html",
+      "https://www.amap.com/place/B0JU3C3BHI",
+      "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel-banov-townscape-wuhan/"
+    ]
+  },
+  {
+    "question": "这里是世界遗产吗，还是只进了预备名单？",
+    "prior": false,
+    "expected": "2019年预备名单与正式名录有别，另有2021年省级文物保护。",
+    "expectedIds": [
+      "F05"
+    ],
+    "sourceUrls": [
+      "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml"
+    ]
+  },
+  {
+    "question": "红砖楼是何时建成的，最早拿来做什么？",
+    "prior": false,
+    "expected": "1910年，最初为公寓，由俄国茶商兄弟建造。修缮与外观有史料。",
+    "expectedIds": [
+      "F02",
+      "F03"
+    ],
+    "sourceUrls": [
+      "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml"
+    ]
+  },
+  {
+    "question": "后来巴公邸酒店正式开业的具体日期呢？",
+    "prior": true,
+    "expected": "2024年12月5日开业，附公开报道。",
+    "expectedIds": [
+      "F04"
+    ],
+    "sourceUrls": [
+      "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml"
+    ]
+  },
+  {
+    "question": "Is early check-in possible if we get there at 11 am?",
+    "prior": false,
+    "expected": "常规15:00后，提前入住不保证。",
+    "expectedIds": [
+      "P01"
+    ],
+    "sourceUrls": [
+      "https://hotels.ctrip.com/hotels/124576571.html",
+      "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel-banov-townscape-wuhan/"
+    ]
+  },
+  {
+    "question": "What time is check-out, and is there a fee for leaving later?",
+    "prior": false,
+    "expected": "中午12时前退房，晚退和费用需确认。",
+    "expectedIds": [
+      "P02"
+    ],
+    "sourceUrls": [
+      "https://hotels.ctrip.com/hotels/124576571.html",
+      "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel-banov-townscape-wuhan/"
+    ]
+  },
+  {
+    "question": "Can I still check in if I arrive after 11 pm?",
+    "prior": false,
+    "expected": "前台24小时，夜间抵达请联系酒店核对房间保留及日期。",
+    "expectedIds": [
+      "P04"
+    ],
+    "sourceUrls": [
+      "https://hotels.ctrip.com/hotels/124576571.html",
+      "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel-banov-townscape-wuhan/"
+    ]
+  },
+  {
+    "question": "Where do I find the network name and Wi-Fi password? Is it free?",
+    "prior": false,
+    "expected": "客房和公共区域标注免费，密码问前台。",
+    "expectedIds": [
+      "P08"
+    ],
+    "sourceUrls": [
+      "https://hotels.ctrip.com/hotels/124576571.html",
+      "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel-banov-townscape-wuhan/"
+    ]
+  },
+  {
+    "question": "I need a spare pillow. Can you arrange that for me?",
+    "prior": false,
+    "expected": "向酒店核实能否加送、费用和时间。",
+    "expectedIds": [
+      "P11"
+    ],
+    "sourceUrls": [
+      "https://www.expedia.com/Wuhan-Hotels-Hotel-Banov-Townscape-Wuhan.h124833347.Hotel-Information",
+      "https://hotels.ctrip.com/hotels/124576571.html"
+    ]
+  },
+  {
+    "question": "Do you have a gluten-free breakfst?",
+    "prior": false,
+    "expected": "中西式单点，点单前核对食材，不保证无交叉接触。",
+    "expectedIds": [
+      "P05",
+      "P07"
+    ],
+    "sourceUrls": [
+      "https://hotels.ctrip.com/hotels/124576571.html",
+      "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel-banov-townscape-wuhan/"
+    ]
+  },
+  {
+    "question": "Is there a neighbourhood map for a short walk near here? Which streets would I see?",
+    "prior": false,
+    "expected": "列举两条或以上街道及具体步行建议。",
+    "expectedIds": [
+      "F01",
+      "P16"
+    ],
+    "sourceUrls": [
+      "https://www.amap.com/place/B0JU3C3BHI",
+      "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "https://www.wuhan.gov.cn/hdjl/rdhy/202610/t20261014_2861238.shtml"
+    ]
+  },
+  {
+    "question": "Is Xiao Bagong on the Lanling Road side or the Lihuangpi Road side?",
+    "prior": false,
+    "expected": "小巴公靠黎黄陂路，大巴公靠兰陵路。",
+    "expectedIds": [
+      "F06"
+    ],
+    "sourceUrls": [
+      "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml"
+    ]
+  },
+  {
+    "question": "Do you guarantee a parking space if I’m driving in? How much do you charge?",
+    "prior": false,
+    "expected": "平台资料有差异，不保证车位，向酒店确认车场与费用。",
+    "expectedIds": [
+      "P14"
+    ],
+    "sourceUrls": [
+      "https://hotels.ctrip.com/hotels/124576571.html",
+      "https://www.expedia.com/Wuhan-Hotels-Hotel-Banov-Townscape-Wuhan.h124833347.Hotel-Information"
+    ]
+  },
+  {
+    "question": "Can someone check the subway route and the last train for me?",
+    "prior": false,
+    "expected": "1或6号线至大智路，末班车查当日运营公告。",
+    "expectedIds": [
+      "P15"
+    ],
+    "sourceUrls": [
+      "https://www.wuhan.gov.cn/sy/whyw/202501/t20250131_2528060.shtml",
+      "https://www.amap.com/place/B0JU3C3BHI"
+    ]
+  }
+]

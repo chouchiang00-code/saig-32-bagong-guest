@@ -1,0 +1,289 @@
+[
+  [
+    "zh",
+    "能不能上午就进房间啊，十一点到？",
+    [
+      "P01"
+    ],
+    "15:00后，可询问提前入住，无法保证。",
+    false,
+    [
+      "15:00",
+      "无法保证"
+    ]
+  ],
+  [
+    "zh",
+    "不住了先退房，行李能放到今天晚上九点再来取吗？",
+    [
+      "P03"
+    ],
+    "免费寄存，晚上九点取件须核实。",
+    false,
+    [
+      "免费",
+      "21:00",
+      "未核实"
+    ]
+  ],
+  [
+    "zh",
+    "七点一刻在什么地方能吃到早饭，房价里包不包？",
+    [
+      "P05",
+      "P06"
+    ],
+    "早上07:15在早餐时段。地点须问酒店，含早看方案。",
+    false,
+    [
+      "07:15",
+      "早餐时段内",
+      "用餐地点",
+      "房价方案"
+    ]
+  ],
+  [
+    "zh",
+    "饭菜能保证没有坚果吗？",
+    [
+      "P07"
+    ],
+    "餐厅核对过敏原，不保证没有交叉接触。",
+    true,
+    [
+      "过敏原",
+      "交叉接触"
+    ]
+  ],
+  [
+    "zh",
+    "房里网连不上，卡套上有什么信息？",
+    [
+      "P08"
+    ],
+    "网络免费，向前台询问网络和密码。",
+    false,
+    [
+      "免费",
+      "密码",
+      "前台"
+    ]
+  ],
+  [
+    "zh",
+    "有电梯吗，去哪找无台阶通道？",
+    [
+      "P10"
+    ],
+    "电梯信息有差异，请酒店核实无障碍路线。",
+    false,
+    [
+      "电梯",
+      "无障碍",
+      "Expedia"
+    ]
+  ],
+  [
+    "zh",
+    "公交怎么坐，最晚一班地铁几点？",
+    [
+      "P15"
+    ],
+    "地铁1号线、6号线大智路站步行，末班车看当天公告。",
+    false,
+    [
+      "1号线",
+      "6号线",
+      "大智路",
+      "末班车"
+    ]
+  ],
+  [
+    "zh",
+    "兰陵路那头是哪一栋，小巴公吗？",
+    [
+      "F06"
+    ],
+    "大巴公靠兰陵路，小巴公靠黎黄陂路。",
+    false,
+    [
+      "大巴公",
+      "兰陵路",
+      "小巴公",
+      "黎黄陂路"
+    ]
+  ],
+  [
+    "zh",
+    "这幢红砖楼什么风格，为什么外形像三角？",
+    [
+      "F03"
+    ],
+    "古典复兴、红砖、三角、拱券，建筑形状的原因未核实。",
+    false,
+    [
+      "红砖",
+      "三角",
+      "古典复兴",
+      "原因"
+    ]
+  ],
+  [
+    "zh",
+    "以前就是旅馆吗，谁盖的，什么时候作为酒店开张？",
+    [
+      "F02",
+      "F04"
+    ],
+    "俄国茶商建公寓，1910年建成，酒店2024年12月5日开业。",
+    false,
+    [
+      "俄国茶商",
+      "1910",
+      "公寓",
+      "2024年12月5日"
+    ]
+  ],
+  [
+    "en",
+    "Is a late check-in possible? My plane gets in just after midnight.",
+    [
+      "P04"
+    ],
+    "Reception is open 24 hours. Confirm booking night and room hold.",
+    false,
+    [
+      "24 hours",
+      "night",
+      "held"
+    ]
+  ],
+  [
+    "en",
+    "I need my room until mid-afternoon. How late can I check out?",
+    [
+      "P02"
+    ],
+    "Before noon. Confirmation of availability and fees required.",
+    false,
+    [
+      "noon",
+      "charge"
+    ]
+  ],
+  [
+    "en",
+    "Could I leave a suitcase at reception after that for free?",
+    [
+      "P03"
+    ],
+    "Storage is free. Ask about leaving bags after check-out.",
+    true,
+    [
+      "free",
+      "after check-out",
+      "deadline"
+    ]
+  ],
+  [
+    "en",
+    "What if I pick it up the next day?",
+    [
+      "P03"
+    ],
+    "Overnight storage not confirmed.",
+    true,
+    [
+      "Overnight storage is unconfirmed",
+      "free"
+    ]
+  ],
+  [
+    "en",
+    "Can I use a dryer at 9:15 pm, and where do I go?",
+    [
+      "P09"
+    ],
+    "Paid laundry. Dryer and hours unconfirmed.",
+    false,
+    [
+      "9:15 pm",
+      "can’t confirm",
+      "charge",
+      "dryers"
+    ]
+  ],
+  [
+    "en",
+    "May I have a spare blanket and two bath towels?",
+    [
+      "P11"
+    ],
+    "Ask hotel to check availability and cost.",
+    false,
+    [
+      "hotel",
+      "charges",
+      "blankets"
+    ]
+  ],
+  [
+    "en",
+    "Do you run a shuttle to the railway station or can you arrange a cab?",
+    [
+      "P12",
+      "P13"
+    ],
+    "Station shuttle unconfirmed. Ask about taxi service.",
+    false,
+    [
+      "station shuttle is unconfirmed",
+      "taxi",
+      "travel times"
+    ]
+  ],
+  [
+    "en",
+    "Could we reserve a spot in the car park? How much would that be?",
+    [
+      "P14"
+    ],
+    "No guarantee. Confirm fees and parking availability.",
+    false,
+    [
+      "guarantee",
+      "Expedia",
+      "hotel"
+    ]
+  ],
+  [
+    "en",
+    "Which streets are worth walking along, and can I get a local map?",
+    [
+      "F01",
+      "P16"
+    ],
+    "At least two roads and a suggested public walk.",
+    false,
+    [
+      "Dongting",
+      "Lanling",
+      "Shengli",
+      "map"
+    ]
+  ],
+  [
+    "en",
+    "Is this building on the official UNESCO World Heritage list?",
+    [
+      "F05"
+    ],
+    "Tentative listing in 2019 does not grant World Heritage status.",
+    false,
+    [
+      "tentative",
+      "2019",
+      "does not confer"
+    ]
+  ]
+]

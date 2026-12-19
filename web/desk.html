@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>本地演示前台 · 巴公房子</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/place.css"><script type="module" src="/desk.mjs"></script>
+</head><body class="desk">
+<header class="topbar">
+ <div class="brand"><img width="40" height="48" alt="" src="/mark.svg"><div>巴公房子<small>BAGONG HOUSE</small></div></div>
+ <div id="clock" class="clock"></div>
+ <div class="tools"><a class="desklink" href="/" target="_blank" rel="noopener noreferrer">住客入口<i data-icon="external"></i></a><button id="logout" hidden class="minor">退出前台</button></div>
+</header>
+<main class="deskmain">
+ <div id="signIn"><section class="cover">
+   <div class="covertext"><div class="folio"><span>HANKOU</span><i></i><span>1910</span></div><h1>巴公房子</h1><p>Front desk &nbsp; / &nbsp; Local demo</p></div>
+   <div class="art"><img src="/corner.jpg" alt="巴公房子红砖转角，2024 年 6 月拍摄" width="1800" height="1200"><span><a href="https://commons.wikimedia.org/wiki/File:20240622_Banov_Mansion_02.jpg" target="_blank" rel="noopener noreferrer">© Windmemories</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a></span></div></section>
+   <section class="loginbox"><div class="bot-icon"><i data-icon="bell"></i></div><h2>本地演示前台</h2><p>请从启动终端获取本次前台口令。刷新或离开页面后需重新验证。</p>
+   <form id="login" autocomplete="off">
+    <label for="pin">前台口令</label><input id="pin" type="password" maxlength="10" required autocomplete="off" spellcheck="false" placeholder="输入终端显示的 10 位口令">
+    <div id="loginError" role="alert" hidden></div>
+    <button id="enterDesk" class="primary">进入工作台<i data-icon="arrow"></i></button>
+   </form><small>只处理本机演示工单，不连接真实酒店。</small></section></div>
+ <section id="workspace" hidden>
+   <div class="deskheader"><div><div class="eyebrow">FRONT DESK &nbsp; / &nbsp; LOCAL DEMO</div><h1>本地演示前台</h1></div><div class="desktools"><div id="network" role="status"></div><button class="minor" id="reload"><i data-icon="refresh"></i>刷新</button><button id="reset" class="minor">复位演示</button></div></div>
+   <div id="deskError" role="alert" hidden></div>
+   <div class="deskgrid">
+    <section class="inbox"><header><h2>住客请求 <span id="count"></span></h2><small>只接收匿名类别和语言</small></header>
+      <div id="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="waiting">待接单</button><button data-filter="accepted">已接单</button><button data-filter="replied">已回复</button></div>
+      <div id="queue"></div></section>
+    <section class="detail">
+     <div id="empty"><div class="bot-icon"><i data-icon="bell"></i></div><h2>等待住客来信</h2><p>新请求会自动显示在这里。住客的对话原文不会发送到前台。</p></div>
+     <div id="ticket" hidden>
+      <div class="ticketintro"><div class="bot-icon"><i data-icon="bell"></i></div><div><h2 id="subject"></h2><small id="reference"></small></div><span id="stateBadge"></span></div>
+      <ol id="timeline"></ol>
+      <div class="desk-note"><i data-icon="shield"></i><span>不收集证件、姓名、房号和联系方式。涉及真实安排请提示住客线下核实。</span></div>
+      <details id="deskGuide" hidden><summary>本单相关公开资料</summary><div id="deskFacts"></div></details>
+      <div id="claimBox"><button id="claim" class="primary">接单<i data-icon="arrow"></i></button></div>
+      <form id="replyForm" autocomplete="off" hidden><label for="reply">手动回复<span id="langPrompt"></span></label>
+       <textarea id="reply" maxlength="420" rows="4" autocomplete="off" spellcheck="false" placeholder="在这里输入本次回复，不要索取或填写证件信息。"></textarea>
+       <div><small>发送后会立即回传住客窗口</small><button id="replyButton" class="primary">发送回复<i data-icon="send"></i></button></div></form>
+      <div id="sent" hidden><h3>已回传的回复</h3><p></p></div>
+     </div>
+    </section>
+   </div>
+ </section>
+</main>
+<footer class="foot"><span>武汉 · 江岸区</span><span>BAGONG HOUSE &nbsp; / &nbsp; STAFF ONLY</span><span>本机内存存储 · 工单保留最多 2 小时（自最新操作起）</span></footer>
+<dialog id="confirm"><h2 id="confirmTitle"></h2><p id="confirmBody"></p><div class="confirm-actions"><button class="minor" id="cancel">取消</button><button class="primary" id="ok">确认</button></div></dialog>
+</body></html>

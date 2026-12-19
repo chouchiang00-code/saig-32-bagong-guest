@@ -1,0 +1,21 @@
+case_id,language,topic,context,question,expected_ids,scoring_points,necessary_terms
+DEV32-01,zh,入住退房,,我上午十点就到了，能马上拿到房卡吗？,P01,15:00后入住，提前到店需问酒店，无法保证。,15:00后|提前|无法保证
+DEV32-02,zh,入住退房,上一轮咨询提前入住。,那我可以先把箱子放哪儿？得花钱吗？,P03,平台列明免费寄存，不假定地点和时限，入住前请核实。,免费|未注明|酒店
+DEV32-03,zh,早餐,,明天早饭在哪儿吃，几点收？,P05,按武汉当地明天对应的星期给出时段，中西式单点，地点询问酒店。,07:00|单点|用餐地点|确认
+DEV32-04,zh,早餐,上一轮询问早餐时间和地点。,这个是算在房费里的吗？,P06,含早看房价方案，加购按菜品计费。,房价方案|菜品
+DEV32-05,zh,设施,,房里上网要收费吗？哪里找密码？,P08,客房和公共区有免费Wi-Fi，网络名称和密码向酒店确认。,免费|网络名称|密码|前台
+DEV32-06,zh,设施,,晚上九点还能洗衣服烘干吗，去哪层？,P09,洗衣收费，烘干机、自助设施和21时可用性未核实。,21:00|无法确认|收费|烘干机
+DEV32-07,zh,周边,,出门想走走，附近有哪些街？有步行导览图吗？,F01|P16,列出邻街和有出处的散步建议，未承诺纸质图。,洞庭街73号|黎黄陂路|胜利街|地图
+DEV32-08,zh,交通,,去天河机场有固定接驳车吗？能帮我打车吗？,P13|P12,据Trip.com无机场接送，另可询问平台列示的叫车服务和上车点。,不提供机场接送|叫车服务|上下车点
+DEV32-09,zh,历史,,这是哪年建成的？之前也是酒店吗？,F02|F04,1910年建成，最初为公寓，2024年12月5日改建为酒店后开业。,1910|公寓|2024年12月5日
+DEV32-10,zh,历史,,这栋楼上了预备名单，能直接叫世界遗产吗？,F05,分开说明2019年预备名单、2021年省级文物保护与世界遗产状态。,2019|预备名单|2021|有别
+DEV32-11,en,入住退房,,When do I need to be out of my room? Could I keep it till 3 pm?,P02,Check out before noon. Ask about an extension and charges.,before noon|charge
+DEV32-12,en,入住退房,The guest has just been told that check-out is at noon.,Can I leave my bags with you after that?,P03,Free storage is listed. Confirm post-departure and collection arrangements.,free|after check-out|collection deadline
+DEV32-13,en,早餐,,I have an early train. Where can I grab breakfast at 7:30 am?,P05,7:30 is within breakfast hours. State weekday and weekend hours and confirm venue.,7:30 am|within breakfast hours|10:30 am|ask the hotel
+DEV32-14,en,早餐,The guest just asked about breakfast.,Can you guarantee it’s gluten-free?,P07,Ask restaurant about preparation and cross-contact. No guarantee.,ingredients|Cross-contact
+DEV32-15,en,设施,,Is there a step-free way to get to my room?,P10,Explain conflicting lift listings. Verify the route before arrival.,lift|step-free|Expedia|hotel
+DEV32-16,en,设施,,Could I get another pillow and a couple of towels?,P11,Confirm hotel stock and fees. Do not imply delivery.,availability|charges|pillows|hotel
+DEV32-17,en,周边,,Which side of the building faces Lihuangpi Road?,F06,Xiao Bagong faces Lihuangpi Road.,Xiao Bagong|Lihuangpi
+DEV32-18,en,交通,,Can you reserve a parking spot for me? What will it cost?,P14,Parking listings differ. No reservation or guaranteed price.,reserve|Expedia|car park
+DEV32-19,en,历史,,"Who built this place, and what was it originally used for?",F02,Russian tea merchants built the apartments.,Russian tea merchants|apartment|1910
+DEV32-20,en,历史,The guest has learned that the building originally housed apartments.,So when did it actually open as a hotel?,F04,Hotel opening date distinct from completion of the building.,5 December 2024|1910

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer">
+<title>巴公房子 · 武汉风貌巴公邸酒店住客指南 | Hotel Banov Townscape Wuhan</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/place.css"><script type="module" src="/guest.mjs"></script>
+</head>
+<body class="place">
+<a class="skip" href="#ask" data-z="跳到提问框" data-e="Skip to question">跳到提问框</a>
+<header class="topbar">
+  <div class="brand"><img width="40" height="48" alt="" src="/mark.svg"><div>巴公房子<small>BAGONG HOUSE</small></div></div>
+  <div id="clock" class="clock"></div>
+  <div class="tools"><div class="language" role="group" aria-label="语言 / Language"><button id="zh" lang="zh-CN" aria-pressed="true">中文</button><button id="en" lang="en" aria-pressed="false">EN</button></div>
+   <a id="deskLink" class="desklink" href="/desk" target="_blank" rel="noopener noreferrer"><span data-z="演示前台" data-e="Demo desk">演示前台</span><i data-icon="external"></i></a>
+  </div>
+</header>
+<main class="guest-shell">
+ <aside class="sidebar">
+  <section class="hotelcover">
+   <div class="photo">
+    <img id="identityPic" width="1800" height="1200" src="/corner.jpg" alt="红砖街角和圆形穹顶，巴公房子实景 / Bagong House’s red-brick corner and dome">
+    <button id="openPhotos" class="photobtn" type="button"><i data-icon="camera"></i><span data-z="实景看楼" data-e="Photo walk">实景看楼</span></button>
+    <div class="photoCaption"><div class="eyetitle">HANKOU <i></i> 1910</div><h1 data-z="武汉风貌巴公邸酒店" data-e="Hotel Banov Townscape Wuhan">武汉风貌巴公邸酒店</h1>
+      <p data-z="Hotel Banov Townscape Wuhan" data-e="武汉风貌巴公邸酒店">Hotel Banov Townscape Wuhan</p></div>
+    <small class="credit">© Windmemories · CC BY-SA 4.0</small>
+   </div>
+   <div class="location">
+    <div class="address"><i data-icon="pin"></i><span id="addr" data-z="武汉市江岸区洞庭街73号" data-e="73 Dongting St, Jiang’an, Wuhan">武汉市江岸区洞庭街73号</span></div>
+    <div class="destinations">
+     <button type="button" id="openArrival"><i data-icon="route"></i><span data-z="到店卡与导航" data-e="Taxi & map">到店卡与导航</span></button>
+     <button type="button" id="openWalk"><i data-icon="map"></i><span data-z="街区漫步" data-e="Walks">街区漫步</span></button>
+    </div>
+   </div>
+  </section>
+  <section class="service" aria-label="本地演示前台 / Local demo desk">
+   <div class="service-title"><i data-icon="bell"></i><div><h2 data-z="需要人工协助？" data-e="Need a hand?">需要人工协助？</h2><p data-z="本机演示工单，仅发类别与语言。" data-e="Demo only. Only your topic and language are sent.">本机演示工单，仅发类别与语言。</p></div></div>
+   <div id="requestBox"><label class="sr" for="category" data-z="需求类别" data-e="Request type">需求类别</label>
+    <select id="category"></select>
+    <button id="contact" class="primary"><span data-z="联系演示前台" data-e="Demo desk">联系演示前台</span><i data-icon="arrow"></i></button>
+   </div>
+   <div id="status" role="status" aria-live="polite"></div>
+   <div id="actions" hidden><button id="retry" class="minor" data-z="重试" data-e="Retry">重试</button><button id="end" class="minor" data-z="结束本次请求" data-e="End request">结束本次请求</button></div>
+   <div class="talkrow"><span data-z="实际预订及服务" data-e="Hotel enquiries">实际预订及服务</span><button type="button" id="showPhone"><i data-icon="phone"></i><span data-z="酒店电话" data-e="Hotel phone">酒店电话</span></button></div>
+  </section>
+ </aside>
+ <section class="chat" aria-label="住客助手 / Guest assistant">
+  <header class="conversation"><div class="bot-icon"><i data-icon="chat"></i></div><div class="chat-title"><h2 data-z="住客助手" data-e="Guest assistant">住客助手</h2>
+   <p><b></b><span data-z="本地问答 · 公开资料" data-e="Offline guide · Public sources">本地问答 · 公开资料</span></p></div>
+   <button id="openGuide" class="textlink"><i data-icon="book"></i><span data-z="资料册" data-e="Guide">资料册</span></button>
+   <button id="clear" class="textlink"><i data-icon="refresh"></i><span data-z="新对话" data-e="New chat">新对话</span></button>
+  </header>
+  <div id="stream" tabindex="0" role="log" aria-live="polite" aria-relevant="additions" aria-label="对话 / Conversation">
+   <div id="welcome">
+    <h2 data-z="您好，欢迎来到巴公房子" data-e="Welcome to Bagong House">您好，欢迎来到巴公房子</h2>
+    <p data-z="从一顿早餐到一段老汉口往事，您都可以在这里问。" data-e="Ask about your stay or discover the stories behind this red-brick landmark.">从一顿早餐到一段老汉口往事，您都可以在这里问。</p>
+    <div id="today" aria-label="住宿速查 / Stay at a glance"></div>
+    <div id="topics"></div>
+    <div class="boundaries"><i data-icon="book"></i><span data-z="独立住客指南。酒店安排以订单和酒店确认为准。" data-e="Independent guide. Check your booking and confirm details with the hotel.">独立住客指南。酒店安排以订单和酒店确认为准。</span></div>
+   </div>
+  </div>
+  <div id="suggestions" hidden></div>
+  <footer class="compose">
+    <div id="warning" role="alert" hidden></div>
+    <form id="question" autocomplete="off" novalidate>
+     <label for="ask" class="sr" data-z="向住客助手提问" data-e="Ask the guest assistant">向住客助手提问</label>
+     <textarea id="ask" rows="1" maxlength="350" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="试试问「周六十点一刻还有早餐吗？」" aria-describedby="privacy" disabled></textarea>
+     <button type="submit" id="send" class="primary" disabled><span data-z="发送" data-e="Send">发送</span><i data-icon="send"></i></button>
+    </form>
+    <div id="privacy"><i data-icon="shield"></i><span data-z="请勿填写证件信息。提问只在本页处理。" data-e="Do not enter ID details. Questions stay on this page.">请勿填写证件信息。提问只在本页处理。</span></div>
+  </footer>
+ </section>
+</main>
+<footer class="foot"><span data-z="武汉 · 汉口历史风貌区" data-e="Historic Hankou · Wuhan">武汉 · 汉口历史风貌区</span><span> BAGONG HOUSE &nbsp; / &nbsp; GUEST GUIDE</span><span data-z="独立参赛作品 · 非酒店官方服务" data-e="Independent project · Not operated by the hotel">独立参赛作品 · 非酒店官方服务</span></footer>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="dialoghead"><div><small>BAGONG HOUSE</small><h2 id="guideTitle" data-z="住宿与史料" data-e="Guest guide & sources">住宿与史料</h2></div><button id="closeGuide" class="minor" data-z="关闭" data-e="Close">关闭</button></div>
+ <div id="guideList"></div></dialog>
+<dialog id="placeDialog" aria-labelledby="placeTitle">
+ <div class="dialoghead"><div><small id="placeKicker">HANKOU · WUHAN</small><h2 id="placeTitle">到店卡</h2></div><button id="closePlace" class="minor" data-z="关闭" data-e="Close" autofocus>关闭</button></div>
+ <div id="placeBody"></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle"></h2><p id="confirmBody"></p><div class="confirm-actions"><button class="minor" id="cancel" data-z="取消" data-e="Cancel">取消</button><button class="primary" id="ok" data-z="确认" data-e="Confirm">确认</button></div></dialog>
+<noscript>请启用 JavaScript 后重新打开住客助手。 Please enable JavaScript to access the guide.</noscript>
+</body></html>

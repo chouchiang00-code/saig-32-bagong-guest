@@ -1,0 +1,152 @@
+// Chrome + Playwright, real HTTP, isolated browser contexts, no recorded credentials.
+import {withSite,navigate,ask,login,shot} from './browser-tools.mjs';
+import assert from 'node:assert/strict';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import path from 'node:path';
+const save=process.argv.includes('--evidence');
+const out=path.resolve(save?'screenshots':'work/browser/screenshots');
+const qa=path.resolve(save?'qa':'work/browser');
+mkdirSync(out,{recursive:true});mkdirSync(qa,{recursive:true});
+const checks=[];
+const ok=(name,result)=>{console.log('PASS',name,result);checks.push({name,result,status:'通过'})};
+const capture=async(page,file)=>{await page.evaluate(()=>document.activeElement?.blur());await shot(page,path.join(out,file))};
+const clear=async(g)=>{await g.locator('#clear').click();await g.locator('#ok').click();await g.locator('#welcome').waitFor({state:'visible'})};
+const visible=async(p,selector)=>p.locator(selector).waitFor({state:'visible',timeout:11000});
+const requestCheck=(page,store)=>page.on('request',req=>{
+ if(req.method()==='POST'){
+  const url=new URL(req.url());
+  store.push({path:url.pathname,keys:Object.keys(req.postDataJSON()).sort().join(','),search:url.search.length,local:url.hostname==='127.0.0.1'});
+ }
+});
+const checkPage=async p=>p.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,contact:!!document.querySelector('#contact')?.getClientRects().length,textarea:!!document.querySelector('#ask')?.getClientRects().length,overlap:document.querySelector('.clock')?.getBoundingClientRect().right>document.querySelector('.tools')?.getBoundingClientRect().left}));
+await withSite(async({browser,url,pin,port})=>{
+ const view={width:1440,height:1000};
+ const meta={time:new Date().toISOString(),browser:browser.version(),runtime:process.version,port,viewport:view};
+ const g=await navigate(browser,url+'/',view);
+ const other=await navigate(browser,url+'/',view);
+ const d=await navigate(browser,url+'/desk',view);
+ const errors=[],sent=[];for(const page of [g,other,d])page.on('pageerror',e=>errors.push(e.name));
+ requestCheck(g,sent);requestCheck(other,sent);
+ await visible(g,'#welcome');
+ assert.equal(await g.locator('#topics button').count(),6);
+ assert.equal(await g.locator('input[type=file]').count(),0);
+ await g.locator('#openGuide').click();await visible(g,'#guide');assert.equal(await g.locator('.reference').count(),37);await g.locator('#closeGuide').click();
+ ok('首页与资料页','6 个入口、37 条可浏览资料、无上传控件');
+ const breakfast=await ask(g,'请问早餐几点开始，在哪儿吃？');
+ await g.locator('.foldSources').last().click();assert.equal(await g.locator('.sources .source:visible').count(),2);await g.locator('.foldSources').last().click();
+ assert.match(breakfast,/07:00–10:00/);await g.locator('.foldSources').last().click();assert.equal(await g.locator('.sources .source:visible').count(),2);await g.locator('.foldSources').last().click();
+ assert.match(breakfast,/07:00–10:30/);assert.match(breakfast,/用餐地点.*确认/);assert.doesNotMatch(breakfast,/庭院餐厅/);
+ const meal=await ask(g,'这顿饭包含在我的房费里吗？');
+ assert.match(meal,/房价方案/);assert.match(meal,/酒店确认/);
+ await capture(g,'01_中文早餐与含早条件.png');
+ ok('中文早餐与费用追问','区分工作日和周末，用餐地点请确认，含早取决于房价方案');
+ await clear(g);await g.locator('#en').click();
+ const a=await ask(g,'I’m getting in before lunch. Can you hold my bags?');
+ const b=await ask(g,'What about after I check out?');
+ assert.doesNotMatch(a,/Le Marchand|1910 Bar/);assert.notEqual(a,b);assert.match(a,/free/i);assert.match(b,/after check-out/);assert.match(b,/hotel/i);assert.doesNotMatch(a+b,/8 pm|claim ticket|20:00/i);
+ await capture(g,'02_英文寄存追问.png');
+ await g.locator('.flip').last().click();await g.locator('.answer').last().waitFor({state:'visible'});
+ assert.match(await g.locator('.answer').last().innerText(),/最晚取件/);
+ await g.locator('.flip').last().click();
+ assert.match(await g.locator('.answer').last().innerText(),/after check-out/);
+ ok('英文追问与翻译','寄存上下文延续，免费服务与退房后寄存的限制在双语中一致');
+ await clear(g);await g.locator('#zh').click();
+ const hist=await ask(g,'巴公房子是谁建的？什么时候从公寓变成酒店？');
+ assert.match(hist,/1910/);assert.match(hist,/2024年12月5日/);
+ assert.equal(await g.locator('.sources .source').count(),2);
+ const links=await g.locator('.sources .source').evaluateAll(list=>list.map(a=>[a.href,a.target,a.rel,a.textContent]));
+ assert.ok(links.every(([u,t,r])=>u.startsWith('https://www.wuhan.gov.cn/')&&t==='_blank'&&r.includes('noreferrer')));
+ assert.ok(links.some(l=>l[3].includes('2024-12-06')));assert.ok(links.some(l=>l[3].includes('2022-05-25')));
+ await capture(g,'03_历史与市政府资料.png');
+ ok('史料原文入口','1910 年建成与 2024 年 12 月 5 日开业分列，两个政府原文地址与发布日期存在');
+ assert.equal(sent.length,0);
+ ok('提问不出页','中文、英文、翻译和历史追问未产生任何 POST');
+ await clear(g);await g.locator('#en').click();
+ const supply=await ask(g,'Could I get an extra pillow and two bath towels?');
+ assert.match(supply,/towels/i);assert.match(supply,/availability/i);
+ assert.equal(await g.locator('#category').inputValue(),'room');
+ await d.locator('#pin').fill('WRONG-CODE');await d.locator('#enterDesk').click();await visible(d,'#loginError');
+ assert.ok(await d.locator('#workspace').isHidden());await login(d,pin);
+ assert.equal(await d.locator('.row').count(),0);ok('前台口令','错误口令被拒，正确临时口令进入空工作台');
+ const submitTime=performance.now();
+ await g.locator('#contact').click();await visible(g,'#status .waiting');await visible(d,'.row');
+ const receiptMs=Math.round(performance.now()-submitTime);
+ const code=await g.locator('#status .ticketstatus small').innerText();
+ assert.match(code,/^BG-[0-9A-F]{8}$/);
+ assert.ok((await d.locator('.row').innerText()).includes(code));
+ assert.match(await d.locator('#subject').innerText(),/客房用品/);
+ assert.doesNotMatch(await d.locator('body').innerText(),/extra pillow/);
+ assert.equal(sent[0].path,'/api/request');assert.equal(sent[0].keys,'category,lang');
+ const acceptedTime=performance.now();
+ await d.locator('#claim').click();await visible(g,'#status .accepted');await visible(d,'#replyForm');
+ const acceptMs=Math.round(performance.now()-acceptedTime);
+ const message='Of course. Please stop by the front desk so we can check what’s available and arrange this with you.';
+ await d.locator('#reply').fill(message);
+ await capture(d,'04_前台接单与人工回复.png');
+ const sendTime=performance.now();
+ await d.locator('#replyButton').click();await visible(g,'.staffReply');await visible(g,'#status .replied');
+ const replyMs=Math.round(performance.now()-sendTime);
+ assert.equal(await g.locator('.staffReply p').innerText(),message);
+ assert.equal(await other.locator('.staffReply').count(),0);
+ assert.equal(await other.locator('#status').innerText(),'');
+ await capture(g,'05_住客收到前台回信.png');
+ ok('真实双窗口接单回信','接收 '+receiptMs+' ms、接单同步 '+acceptMs+' ms、回信同步 '+replyMs+' ms。一次本机观测，非保证值。');
+ await g.reload({waitUntil:'domcontentloaded'});await visible(g,'.staffReply');
+ assert.equal(await g.locator('.staffReply p').innerText(),message);
+ assert.equal(await g.locator('.questionBubble').count(),0);
+ ok('刷新恢复','匿名编号可恢复前台回复，住客原问没有留存');
+ await other.context().setOffline(true);await other.locator('#contact').click();await visible(other,'#retry');
+ assert.equal(await other.locator('.ticketstatus').count(),0);
+ assert.match(await other.locator('#status').innerText(),/暂未收到前台确认/);
+ assert.equal(await d.locator('.row').count(),1);
+ await other.context().setOffline(false);await other.locator('#retry').click();await visible(other,'#status .waiting');
+ await d.waitForFunction(()=>document.querySelectorAll('.row').length===2);
+ const code2=await other.locator('#status .ticketstatus small').innerText();
+ assert.notEqual(code,code2);assert.equal(await other.locator('.staffReply').count(),0);
+ ok('浏览器断网重试','实际切断第二浏览器上下文网络，提交未显示成功，重新联网重试仅增加一单');
+ await d.locator('.row').filter({hasText:code2}).click();await d.locator('#claim').click();await visible(d,'#reply');
+ const probe='0'.repeat(18);
+ await d.locator('#reply').fill(probe);
+ assert.equal(await d.locator('#reply').inputValue(),'');
+ assert.match(await d.locator('#deskError').innerText(),/证件/);
+ const reply2='请到一楼前台领取步行导览图。';
+ await d.locator('#reply').fill(reply2);await d.locator('#replyButton').click();
+ await visible(other,'.staffReply');
+ assert.equal(await other.locator('.staffReply p').innerText(),reply2);
+ assert.equal(await g.locator('.staffReply p').innerText(),message);
+ assert.ok(!(await other.locator('body').innerText()).includes(code));
+ assert.ok(!(await g.locator('body').innerText()).includes(code2));
+ ok('两名住客隔离','不同匿名编号分别回信，两个窗口均没有对方工单和回复');
+ for(const sample of [probe,'A'+'0'.repeat(8),'０'.repeat(18),Array(6).fill('000').join('-'),'护照号 '+ 'X'.repeat(2)+'0'.repeat(5)]){
+   await other.locator('#ask').fill(sample);await visible(other,'#warning');
+   assert.equal(await other.locator('#ask').inputValue(),'');
+   assert.ok(!other.url().includes(sample));
+   assert.equal(await other.evaluate(s=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage),document.body.innerText].some(text=>text.includes(s)),sample),false);
+ }
+ assert.ok(sent.every(x=>x.local&&x.search===0&&x.keys===(x.path==='/api/request'?'category,lang':'')));
+ ok('证件红线','5 组无效合成串在住客页拦截，前台字段也拦截。页面、地址、浏览器存储均无合成串，工单字段仅类别及语言，状态查询为空对象。');
+ await other.locator('#end').click();await other.locator('#ok').click();await visible(other,'#contact');
+ await d.waitForFunction(()=>document.querySelectorAll('.row').length===1);
+ assert.equal(await g.locator('.staffReply p').innerText(),message);
+ await d.locator('#reset').click();await d.locator('#ok').click();await visible(d,'#empty');
+ await visible(g,'#retry');assert.match(await g.locator('#status').innerText(),/复位|reset/);
+ ok('演示复位','结束单号不影响另一窗，前台确认复位后列表清空，住客明确看到失效');
+ const layouts=[];
+ for(const [width,height] of [[320,640],[375,812],[390,844],[768,768],[1024,768],[1280,720],[1366,768],[1440,980]]){
+  await other.setViewportSize({width,height});
+  await d.setViewportSize({width,height});
+  for(const lang of ['zh','en']){
+   await other.locator('#'+lang).click();
+   const G=await checkPage(other),D=await checkPage(d);
+   assert.ok(G.width===G.scroll&&G.contact&&G.textarea&&!G.overlap,JSON.stringify(G));
+   assert.ok(D.width===D.scroll&&!D.overlap,JSON.stringify(D));
+  }
+  layouts.push(width+'×'+height);
+ }
+ ok('窄屏及投影布局',layouts.join('、')+'，中英文和前台均无整页横溢，输入、联系前台可见，顶部工具无遮挡');
+ assert.equal(errors.length,0);ok('浏览器异常','本轮三窗口未捕获未处理页面异常');
+ writeFileSync(path.join(qa,'浏览器实测.json'),JSON.stringify({meta,checks},null,2)+'\n');
+});
+
+
+

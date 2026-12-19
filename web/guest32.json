@@ -1,0 +1,1118 @@
+{
+  "order": "32",
+  "title_zh": "巴公房子 · 武汉风貌巴公邸酒店住客指南",
+  "title_en": "Bagong House · Hotel Banov Townscape Wuhan Guest Guide",
+  "timezone": "Asia/Shanghai",
+  "notice_zh": "本地指南依据武汉市政府转载报道、地图及订房平台公开资料编写。以实际订单和酒店答复为准，请勿输入证件信息。",
+  "notice_en": "This independent guide draws on public reports, maps and booking sites. Check your booking and confirm details with the hotel. Please do not enter ID details.",
+  "sources": [
+    {
+      "id": "WH1",
+      "publisher": "武汉市人民政府门户网站",
+      "original_publisher": "长江日报",
+      "title": "巴公房子复活记",
+      "date": "2022-05-25",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "title_en": "Bringing Bagong House back to life",
+      "basis_zh": "街区、建筑形制与修缮记录",
+      "basis_en": "Location, architecture and restoration",
+      "publisher_en": "Wuhan Municipal Government"
+    },
+    {
+      "id": "WH2",
+      "publisher": "武汉市人民政府门户网站",
+      "original_publisher": "长江日报",
+      "title": "百年巴公房子变身酒店对外开放 门窗上的五金构件专门定制",
+      "date": "2024-12-06",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml",
+      "title_en": "The century-old Bagong House opens as a hotel",
+      "basis_zh": "建造者、原用途与酒店开业报道",
+      "basis_en": "Builders, former apartments and hotel opening",
+      "publisher_en": "Wuhan Municipal Government"
+    },
+    {
+      "id": "WH3",
+      "publisher": "武汉市人民政府门户网站",
+      "publisher_en": "Wuhan Municipal Government",
+      "original_publisher": "长江日报",
+      "title": "慕名前往汉口里的游客量激增 园博园地铁站客流量首次冲进全线网第二",
+      "title_en": "Taking the metro to Wuhan landmarks",
+      "date": "2025-01-31",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202501/t20250131_2528060.shtml",
+      "basis_zh": "大智路站下车后步行前往巴公房子",
+      "basis_en": "Walking from Dazhi Road Station on Lines 1 and 6"
+    },
+    {
+      "id": "WH4",
+      "publisher": "武汉市人民政府门户网站",
+      "publisher_en": "Wuhan Municipal Government",
+      "original_publisher": "长江日报",
+      "title": "19.9元/天，武汉“风貌通”环游小巴出圈，黄浦路、山海关路、江汉路都有，不少人坐了还想坐",
+      "title_en": "The Fengmaotong sightseeing minibus through old Hankou",
+      "date": "2026-10-14",
+      "url": "https://www.wuhan.gov.cn/hdjl/rdhy/202610/t20261014_2861238.shtml",
+      "basis_zh": "巴公房子站位置、街区步行与班次查询",
+      "basis_en": "The Bagong House stop, walking route and timetable lookup"
+    },
+    {
+      "id": "MAP",
+      "publisher": "高德地图",
+      "publisher_en": "Amap",
+      "original_publisher": "高德地图",
+      "title": "武汉风貌巴公邸酒店 · 地图与电话",
+      "title_en": "Hotel location and phone number",
+      "date": "2026-12-18",
+      "accessed": true,
+      "url": "https://www.amap.com/place/B0JU3C3BHI",
+      "basis_zh": "洞庭街73号及酒店公开电话",
+      "basis_en": "73 Dongting Street and the listed hotel number"
+    },
+    {
+      "id": "CTRIP",
+      "publisher": "携程旅行",
+      "publisher_en": "Ctrip",
+      "original_publisher": "携程旅行",
+      "title": "武汉风貌巴公邸酒店 · 酒店政策与设施",
+      "title_en": "Hotel policies and facilities",
+      "date": "2026-12-18",
+      "accessed": true,
+      "url": "https://hotels.ctrip.com/hotels/124576571.html",
+      "basis_zh": "入离店、早餐、亲子、收费及设施",
+      "basis_en": "Stay policies, breakfast, family stays, charges and amenities"
+    },
+    {
+      "id": "TRIP",
+      "publisher": "Trip.com",
+      "publisher_en": "Trip.com",
+      "original_publisher": "Trip.com",
+      "title": "武汉风貌巴公邸酒店 · 英文服务与常见问题",
+      "title_en": "Hotel Banov Townscape Wuhan · Policies and FAQ",
+      "date": "2026-12-18",
+      "accessed": true,
+      "url": "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel-banov-townscape-wuhan/",
+      "basis_zh": "英文名称、入住条件、客房及接送问答",
+      "basis_en": "English name, room details, guest policies and transfer FAQ"
+    },
+    {
+      "id": "EXPEDIA",
+      "publisher": "Expedia",
+      "publisher_en": "Expedia",
+      "original_publisher": "Expedia",
+      "title": "武汉风貌巴公邸酒店 · 停车与无障碍说明",
+      "title_en": "Parking and accessibility at Hotel Banov",
+      "date": "2026-12-18",
+      "accessed": true,
+      "url": "https://www.expedia.com/Wuhan-Hotels-Hotel-Banov-Townscape-Wuhan.h124833347.Hotel-Information",
+      "basis_zh": "交叉核对停车、电梯、用品和加床信息",
+      "basis_en": "Cross-check for parking, lifts, supplies and extra beds"
+    }
+  ],
+  "entries": [
+    {
+      "id": "P01",
+      "topic": "入住退房",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "几点入住",
+        "办理入住",
+        "拿房",
+        "提前入住",
+        "早到"
+      ],
+      "keywords_en": [
+        "check in",
+        "check-in",
+        "early arrival",
+        "room ready"
+      ],
+      "answer_zh": "常规入住时间为15:00后。早到可先联系酒店询问空房和费用，提前入住无法保证。",
+      "answer_en": "Check-in is after 3 pm. If you’ll arrive earlier, ask the hotel about availability and any extra charge. Early check-in isn’t guaranteed.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P02",
+      "topic": "入住退房",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "退房",
+        "离店",
+        "晚退",
+        "延迟退房",
+        "续到下午"
+      ],
+      "keywords_en": [
+        "check out",
+        "check-out",
+        "checkout",
+        "keep my room",
+        "late departure"
+      ],
+      "answer_zh": "请在中午12:00前退房。延迟退房需事先向酒店确认空房情况和费用。",
+      "answer_en": "Please check out before noon (12 pm). For late check-out, ask the hotel in advance about availability and any extra charge.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P03",
+      "topic": "入住退房",
+      "kind": "confirm",
+      "label_zh": "请向酒店确认",
+      "label_en": "Check with hotel",
+      "keywords_zh": [
+        "寄存",
+        "行李",
+        "存包",
+        "放箱子",
+        "取行李"
+      ],
+      "keywords_en": [
+        "bags",
+        "luggage",
+        "suitcases",
+        "store my bag",
+        "pick up my bags"
+      ],
+      "answer_zh": "平台列有免费行李寄存，未注明最晚取件时间。入住前、退房后或过夜能否寄存，请先向酒店确认。贵重物品建议随身携带。",
+      "answer_en": "Luggage storage is listed as free. No collection deadline is published. Please ask the hotel about storage before check-in, after check-out or overnight. Keep valuables with you.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P04",
+      "topic": "入住退房",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "深夜到店",
+        "凌晨到",
+        "晚到",
+        "保留房间"
+      ],
+      "keywords_en": [
+        "late arrival",
+        "after midnight",
+        "arrive late",
+        "late check-in"
+      ],
+      "answer_zh": "前台24小时服务。深夜或次日凌晨抵达，请提前联系酒店确认预订日期和保留房间的安排，避免订错晚数。",
+      "answer_en": "The front desk is open 24 hours. If you’ll arrive late or after midnight, contact the hotel beforehand to check which night to book and whether your room will be held.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P05",
+      "topic": "早餐",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "早餐",
+        "早饭",
+        "周末早餐",
+        "几点开餐",
+        "早膳"
+      ],
+      "keywords_en": [
+        "breakfast",
+        "morning meal",
+        "breakfast hours",
+        "breakfast menu"
+      ],
+      "answer_zh": "早餐为中西式单点，周一至周五07:00–10:00，周六、周日07:00–10:30。用餐地点和最后点单时间请向酒店确认。",
+      "answer_en": "Breakfast is à la carte, with Chinese and Western options. It runs from 7 to 10 am Monday to Friday and from 7 to 10:30 am on Saturday and Sunday. Please ask the hotel where to eat and when last orders are taken.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P06",
+      "topic": "早餐",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "含早",
+        "包早",
+        "早餐费",
+        "早餐多少钱",
+        "加购早餐"
+      ],
+      "keywords_en": [
+        "breakfast included",
+        "room rate",
+        "breakfast cost",
+        "pay for breakfast"
+      ],
+      "answer_zh": "是否含早请查看所订房价方案。加购早餐按所点菜品收费，儿童餐价和当日菜单请向酒店确认。",
+      "answer_en": "Check your booking to see whether breakfast is included. Extra breakfasts are priced by dish. Ask the hotel for today’s menu and any children’s rates.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P07",
+      "topic": "早餐",
+      "kind": "confirm",
+      "label_zh": "请向酒店确认",
+      "label_en": "Check with hotel",
+      "keywords_zh": [
+        "素食",
+        "忌口",
+        "食物过敏",
+        "无麸质",
+        "清真"
+      ],
+      "keywords_en": [
+        "vegetarian",
+        "vegan",
+        "allergy",
+        "allergies",
+        "gluten-free",
+        "halal"
+      ],
+      "answer_zh": "平台列有清真餐食。具体菜品、素食选择、过敏原和备餐方式请在点餐前与餐厅核实，不能保证没有交叉接触。",
+      "answer_en": "Halal meals are listed. For vegetarian options or allergies, check ingredients and preparation directly with the restaurant before ordering. Cross-contact can’t be ruled out.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P08",
+      "topic": "设施",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "无线网",
+        "上网",
+        "网络密码",
+        "Wi-Fi",
+        "wifi"
+      ],
+      "keywords_en": [
+        "wi-fi",
+        "wifi",
+        "internet",
+        "network password"
+      ],
+      "answer_zh": "平台列有免费公共区域 Wi-Fi，所列客房也标注免费 Wi-Fi。网络名称、密码和连接方式请向酒店前台询问。",
+      "answer_en": "The listings show free Wi-Fi in public areas and in the rooms shown. Ask the hotel’s front desk for the network name, password or help connecting.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P09",
+      "topic": "设施",
+      "kind": "confirm",
+      "label_zh": "请向酒店确认",
+      "label_en": "Check with hotel",
+      "keywords_zh": [
+        "洗衣",
+        "烘干",
+        "洗衣房"
+      ],
+      "keywords_en": [
+        "laundry",
+        "washer",
+        "dryer",
+        "wash clothes"
+      ],
+      "answer_zh": "平台列有收费洗衣、干洗和熨衣服务。自助洗衣房、烘干机、营业时间及取送费用未核实，请先问酒店。",
+      "answer_en": "Laundry, dry cleaning and ironing are listed for an extra charge. Please check with the hotel about self-service machines, dryers, hours and collection fees.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P10",
+      "topic": "设施",
+      "kind": "confirm",
+      "label_zh": "请向酒店确认",
+      "label_en": "Check with hotel",
+      "keywords_zh": [
+        "轮椅",
+        "无障碍",
+        "电梯",
+        "免台阶"
+      ],
+      "keywords_en": [
+        "wheelchair",
+        "step-free",
+        "lift",
+        "elevator",
+        "accessible route"
+      ],
+      "answer_zh": "携程列有轮椅、楼梯扶手和电梯，Expedia 的电梯信息不同。请出发前让酒店核实入口台阶、无障碍路线、房间楼层及当天电梯情况。",
+      "answer_en": "Ctrip lists wheelchairs, stair rails and a lift. Expedia differs on lift access. Before travelling, ask the hotel to confirm entrance steps, a step-free route to your room and current lift access.",
+      "source_ids": [
+        "CTRIP",
+        "EXPEDIA"
+      ]
+    },
+    {
+      "id": "P11",
+      "topic": "设施",
+      "kind": "confirm",
+      "label_zh": "请向酒店确认",
+      "label_en": "Check with hotel",
+      "keywords_zh": [
+        "毛巾",
+        "枕头",
+        "加被子",
+        "客用品"
+      ],
+      "keywords_en": [
+        "extra towel",
+        "more towels",
+        "pillow",
+        "blanket",
+        "amenities"
+      ],
+      "answer_zh": "平台列有毛巾、洗漱用品和部分儿童用品。加送毛巾、枕头、被子等需向酒店确认库存、费用和送达时间。",
+      "answer_en": "Towels, toiletries and some children’s supplies are listed. Please ask the hotel about availability, charges and delivery times for extra towels, pillows or blankets.",
+      "source_ids": [
+        "EXPEDIA",
+        "CTRIP"
+      ]
+    },
+    {
+      "id": "P12",
+      "topic": "交通",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "出租车",
+        "打车",
+        "叫车",
+        "网约车",
+        "上车点"
+      ],
+      "keywords_en": [
+        "taxi",
+        "cab",
+        "ride-hailing",
+        "pick-up point",
+        "pickup point"
+      ],
+      "answer_zh": "携程列有叫车服务。可用“武汉市江岸区洞庭街73号”定位，先向酒店确认当天的上下车点。车费和用时以出行平台为准。",
+      "answer_en": "Ctrip lists taxi booking. Use 73 Dongting Street, Jiang’an District, Wuhan as your destination. Confirm the pick-up or drop-off point with the hotel and check your ride app for fares and travel times.",
+      "source_ids": [
+        "CTRIP",
+        "MAP"
+      ]
+    },
+    {
+      "id": "P13",
+      "topic": "交通",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "机场",
+        "天河",
+        "火车站",
+        "高铁",
+        "接送机",
+        "接驳车"
+      ],
+      "keywords_en": [
+        "airport",
+        "Tianhe",
+        "train station",
+        "railway station",
+        "shuttle",
+        "transfer"
+      ],
+      "answer_zh": "Trip.com 的酒店问答注明不提供机场接送。火车站接驳未核实，可另向酒店询问叫车服务。车程和费用请查当日出行平台。",
+      "answer_en": "Trip.com says the hotel does not provide airport transfers. A railway station shuttle is unconfirmed. Ask the hotel about booking a taxi and check current fares and journey times in a travel app.",
+      "source_ids": [
+        "TRIP",
+        "CTRIP"
+      ]
+    },
+    {
+      "id": "P14",
+      "topic": "交通",
+      "kind": "confirm",
+      "label_zh": "请向酒店确认",
+      "label_en": "Check with hotel",
+      "keywords_zh": [
+        "停车",
+        "车位",
+        "停车费",
+        "自驾"
+      ],
+      "keywords_en": [
+        "parking",
+        "car park",
+        "park my car"
+      ],
+      "answer_zh": "携程设施栏列出停车场，Expedia 标注酒店内无停车位。请出发前向酒店确认可用停车场、入口、收费和车位，勿默认可在门口停车。",
+      "answer_en": "Ctrip lists parking, while Expedia says there is no on-site parking. Before driving over, ask the hotel which car park to use, where to enter, what it costs and whether spaces are available.",
+      "source_ids": [
+        "CTRIP",
+        "EXPEDIA"
+      ]
+    },
+    {
+      "id": "P15",
+      "topic": "交通",
+      "kind": "public_fact",
+      "label_zh": "公开报道",
+      "label_en": "Public report",
+      "keywords_zh": [
+        "地铁",
+        "公交",
+        "轨道交通",
+        "末班车"
+      ],
+      "keywords_en": [
+        "metro",
+        "subway",
+        "bus route",
+        "last train"
+      ],
+      "answer_zh": "可乘武汉地铁1号线或6号线到大智路站，下车后步行至洞庭街73号。出口、公交换乘和末班车请查看当天的运营公告或地图。",
+      "answer_en": "Take Wuhan Metro Line 1 or 6 to Dazhi Road (Dazhi Lu), then walk to 73 Dongting Street. Check current maps and operator notices for exits, bus connections and last trains.",
+      "source_ids": [
+        "WH3",
+        "MAP"
+      ]
+    },
+    {
+      "id": "P16",
+      "topic": "周边",
+      "kind": "local_tip",
+      "label_zh": "街区建议",
+      "label_en": "Local tip",
+      "keywords_zh": [
+        "步行地图",
+        "散步路线",
+        "散步",
+        "漫游",
+        "街区导览"
+      ],
+      "keywords_en": [
+        "walking map",
+        "walking route",
+        "stroll",
+        "local walk",
+        "neighbourhood guide"
+      ],
+      "answer_zh": "散步可从巴公房子的红砖街角沿黎黄陂路走到胜利街路口，沿途看老建筑。再沿洞庭街往兰陵路方向看看老楼另一面。地图可查“武汉风貌巴公邸酒店”，场馆开放以当日公告为准。",
+      "answer_en": "For a short walk, follow Lihuangpi Road from the red-brick corner to Shengli Street. Return to Dongting Street and head towards Lanling Road for another view of the building. Search for Hotel Banov Townscape Wuhan on your map. Check venue hours before visiting.",
+      "source_ids": [
+        "WH4",
+        "WH1"
+      ]
+    },
+    {
+      "id": "P17",
+      "topic": "入住退房",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "酒店电话",
+        "联系电话",
+        "前台号码",
+        "前台营业时间",
+        "联系方式"
+      ],
+      "keywords_en": [
+        "hotel number",
+        "phone number",
+        "front desk hours",
+        "reception hours",
+        "contact the hotel"
+      ],
+      "answer_zh": "武汉风貌巴公邸酒店公开电话为 027-59325588，前台24小时服务。请直接致电酒店核实订单或当日服务。本页的人工演示不会联系酒店。",
+      "answer_en": "Hotel Banov Townscape Wuhan lists 027-59325588 (+86 27 5932 5588 from abroad). The front desk is open 24 hours. Please call the hotel directly about your booking. The demo desk here is separate.",
+      "source_ids": [
+        "MAP",
+        "CTRIP"
+      ]
+    },
+    {
+      "id": "P18",
+      "topic": "入住退房",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "儿童",
+        "小孩",
+        "亲子",
+        "加床",
+        "婴儿床",
+        "宝宝"
+      ],
+      "keywords_en": [
+        "family",
+        "child",
+        "children",
+        "extra bed",
+        "crib",
+        "cot",
+        "baby"
+      ],
+      "answer_zh": "酒店接待儿童。平台列明0至17岁使用现有床铺免费，1岁及以下可免费申请婴儿床。额外加床视房型而定，请按入住人数向酒店确认房间容量和床位。",
+      "answer_en": "Children are welcome. Ages 0–17 stay free using existing beds. A free cot can be requested for children aged 1 or under. Extra beds depend on the room type. Confirm occupancy limits and bed availability with the hotel.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P19",
+      "topic": "入住退房",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "入住年龄",
+        "未成年",
+        "成年",
+        "外宾",
+        "国际旅客",
+        "外籍"
+      ],
+      "keywords_en": [
+        "age limit",
+        "minimum age",
+        "under 18",
+        "foreign guests",
+        "international guests"
+      ],
+      "answer_zh": "办理入住的主住客须年满18岁。携程标明接待各国家和地区的住客。所需证件请直接向酒店确认，切勿在此输入证件信息。",
+      "answer_en": "The lead guest checking in must be at least 18. Ctrip lists guests from all countries and regions as welcome. Confirm document requirements directly with the hotel. Do not enter ID details here.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P20",
+      "topic": "入住退房",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "宠物",
+        "狗",
+        "猫",
+        "导盲犬",
+        "服务型动物"
+      ],
+      "keywords_en": [
+        "pet",
+        "dog",
+        "cat",
+        "service animal",
+        "guide dog"
+      ],
+      "answer_zh": "平台显示不可携带宠物，并单列了服务型动物限制。涉及导盲犬等具体出行需求，请预先直接联系酒店核实接待安排。",
+      "answer_en": "The listings say pets are not allowed and give a separate restriction for service animals. If you travel with an assistance dog, confirm the arrangements directly with the hotel before your trip.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P21",
+      "topic": "入住退房",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "押金",
+        "保证金",
+        "预授权",
+        "退押金",
+        "支付方式"
+      ],
+      "keywords_en": [
+        "deposit",
+        "payment methods",
+        "debit card",
+        "credit card",
+        "refund"
+      ],
+      "answer_zh": "平台列明需要押金，可用现金、信用卡、借记卡或第三方支付。按平台说明，退房当日原路退还。金额和实际到账时间请向酒店或支付机构确认。",
+      "answer_en": "A deposit is required. The listing accepts cash, credit or debit cards and third-party payments. It says the deposit is returned to the original payment method on check-out day. Confirm the amount and processing time with the hotel or payment provider.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P22",
+      "topic": "交通",
+      "kind": "public_fact",
+      "label_zh": "公开报道",
+      "label_en": "Public report",
+      "keywords_zh": [
+        "风貌通",
+        "环游小巴",
+        "观光巴士",
+        "巴公房子站"
+      ],
+      "keywords_en": [
+        "sightseeing minibus",
+        "tour bus",
+        "Fengmaotong",
+        "Bagong House stop"
+      ],
+      "answer_zh": "2026年10月报道介绍，“风貌通”环游小巴的巴公房子站在黎黄陂路与胜利街路口附近，沿黎黄陂路步行约100米到老楼。当天班次、票价和购票规则请查“风貌通”小程序。",
+      "answer_en": "An October 2026 report places the Fengmaotong sightseeing minibus stop for Bagong House near Lihuangpi Road and Shengli Street. Walk about 100 metres along Lihuangpi Road to the building. Check the “风貌通” mini program for current departures, fares and ticket rules.",
+      "source_ids": [
+        "WH4"
+      ]
+    },
+    {
+      "id": "P23",
+      "topic": "入住退房",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "会议厅",
+        "多功能厅",
+        "聚会",
+        "婚房",
+        "派对",
+        "商拍"
+      ],
+      "keywords_en": [
+        "meeting room",
+        "conference",
+        "wedding",
+        "party",
+        "commercial shoot"
+      ],
+      "answer_zh": "携程说明客房不接受婚房、派对、聚会或商业拍摄等用途。会议厅、多功能厅另有列示，使用安排与费用请直接联系酒店。",
+      "answer_en": "Ctrip says guest rooms cannot be used for weddings, parties, gatherings or commercial shoots. Separate meeting and function rooms are listed. Check arrangements and charges directly with the hotel.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "P24",
+      "topic": "设施",
+      "kind": "hotel_listing",
+      "label_zh": "订房平台",
+      "label_en": "Booking listing",
+      "keywords_zh": [
+        "健身房",
+        "健身室",
+        "泳池",
+        "游泳",
+        "屋顶花园"
+      ],
+      "keywords_en": [
+        "gym",
+        "fitness centre",
+        "pool",
+        "swim",
+        "rooftop garden"
+      ],
+      "answer_zh": "Trip.com 介绍了24小时健身房，并注明无住客泳池。开业报道提到四楼屋顶花园。健身房和花园当天的开放安排请向酒店核实。",
+      "answer_en": "Trip.com lists a 24-hour gym and says there is no guest pool. The opening report describes a rooftop garden on the fourth floor. Confirm access to the gym and garden with the hotel on the day.",
+      "source_ids": [
+        "TRIP",
+        "WH2"
+      ]
+    },
+    {
+      "id": "P25",
+      "topic": "设施",
+      "kind": "public_fact",
+      "label_zh": "公开报道",
+      "label_en": "Public report",
+      "keywords_zh": [
+        "餐厅",
+        "巴公小酒馆",
+        "1910酒吧",
+        "中庭用餐",
+        "餐饮"
+      ],
+      "keywords_en": [
+        "Le Marchand",
+        "bistro",
+        "1910 Bar",
+        "restaurant",
+        "dining"
+      ],
+      "answer_zh": "据开业报道，巴公小酒馆（Le Marchand）有室内用餐区和小巴公中庭的户外座位，1910 Bar 在酒店四楼。当天营业时间、订位和非住客入内安排请向酒店确认。",
+      "answer_en": "The opening report describes indoor dining at Le Marchand and outdoor seating in the Xiao Bagong courtyard. 1910 Bar is on the fourth floor. Please check current hours, reservations and access for non-guests directly with the hotel.",
+      "source_ids": [
+        "WH2",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "RATE",
+      "topic": "入住退房",
+      "kind": "confirm",
+      "label_zh": "请向酒店确认",
+      "label_en": "Check with hotel",
+      "keywords_zh": [
+        "房价",
+        "空房",
+        "房型",
+        "订房",
+        "取消订单"
+      ],
+      "keywords_en": [
+        "room price",
+        "rates",
+        "availability",
+        "booking",
+        "cancellation"
+      ],
+      "answer_zh": "这里无法查询实时房价或空房，也不能代订。请按日期、人数和房型查看预订平台，核对取消条款。订单以酒店或平台的确认通知为准。",
+      "answer_en": "I can’t see live rates or availability, or book a room. Check prices and cancellation terms for your dates, party size and room type on the booking site. Wait for confirmation from the hotel or platform.",
+      "source_ids": [
+        "CTRIP",
+        "TRIP"
+      ]
+    },
+    {
+      "id": "F01",
+      "topic": "周边",
+      "kind": "public_fact",
+      "label_zh": "地图资料",
+      "label_en": "Map listing",
+      "keywords_zh": [
+        "酒店地址",
+        "巴公房子在哪里",
+        "街区",
+        "附近街道",
+        "位置"
+      ],
+      "keywords_en": [
+        "hotel address",
+        "where is Bagong House",
+        "location",
+        "nearby streets"
+      ],
+      "answer_zh": "武汉风貌巴公邸酒店位于武汉市江岸区洞庭街73号。巴公房子一带还有鄱阳街、兰陵路和黎黄陂路。",
+      "answer_en": "Hotel Banov Townscape Wuhan is at 73 Dongting Street, Jiang’an District, Wuhan. Nearby streets include Poyang Street, Lanling Road and Lihuangpi Road.",
+      "source_ids": [
+        "MAP",
+        "WH1"
+      ]
+    },
+    {
+      "id": "F02",
+      "topic": "历史",
+      "kind": "public_fact",
+      "label_zh": "公开报道",
+      "label_en": "Public report",
+      "keywords_zh": [
+        "建成",
+        "落成",
+        "谁建的",
+        "巴诺夫",
+        "原用途",
+        "历史",
+        "公寓楼"
+      ],
+      "keywords_en": [
+        "built",
+        "completed",
+        "who built it",
+        "originally",
+        "history",
+        "apartments"
+      ],
+      "answer_zh": "巴公房子由俄国茶商巴诺夫兄弟建造，俗称“巴公”的兄弟俩给老楼留下了名字。1901年始建，1910年建成，最初是高等公寓楼。",
+      "answer_en": "The Banov brothers, two Russian tea merchants known locally as “Bagong”, gave the building its name. They built it as an upmarket apartment building. Work began in 1901 and was completed in 1910.",
+      "source_ids": [
+        "WH1",
+        "WH2"
+      ]
+    },
+    {
+      "id": "F03",
+      "topic": "历史",
+      "kind": "public_fact",
+      "label_zh": "公开报道",
+      "label_en": "Public report",
+      "keywords_zh": [
+        "建筑特色",
+        "红砖",
+        "三角形",
+        "外墙",
+        "建筑风格",
+        "圆形穹顶"
+      ],
+      "keywords_en": [
+        "architecture",
+        "triangular",
+        "red brick",
+        "shape",
+        "facade"
+      ],
+      "answer_zh": "巴公房子是三角形的近代古典复兴式建筑，采用砖木结构。沿街可以看到清水红砖外墙、圆形穹顶、拱券与立柱。",
+      "answer_en": "Bagong House has a triangular plan and a brick-and-timber structure. Look for exposed red brick, a rounded dome, arches and columns in its Classical Revival design.",
+      "source_ids": [
+        "WH1",
+        "WH2"
+      ]
+    },
+    {
+      "id": "F04",
+      "topic": "历史",
+      "kind": "public_fact",
+      "label_zh": "公开资料",
+      "label_en": "Public source",
+      "keywords_zh": [
+        "酒店开业",
+        "变成酒店",
+        "酒店哪年开业",
+        "酒店开张"
+      ],
+      "keywords_en": [
+        "opened as a hotel",
+        "become a hotel",
+        "hotel opening",
+        "hotel open"
+      ],
+      "answer_zh": "1910年建成的公寓楼经过修缮，于2024年12月5日以武汉风貌巴公邸酒店的名义正式开业。",
+      "answer_en": "The apartments were completed in 1910. After restoration, the building opened as a hotel on 5 December 2024.",
+      "source_ids": [
+        "WH2"
+      ],
+      "after_origin_zh": "修缮后，这里于2024年12月5日以武汉风貌巴公邸酒店的名义正式开业。",
+      "after_origin_en": "After restoration, the building opened as a hotel on 5 December 2024."
+    },
+    {
+      "id": "F05",
+      "topic": "历史",
+      "kind": "public_fact",
+      "label_zh": "公开资料",
+      "label_en": "Public source",
+      "keywords_zh": [
+        "文物保护",
+        "预备名单",
+        "世界遗产",
+        "万里茶道"
+      ],
+      "keywords_en": [
+        "heritage",
+        "protected",
+        "tea road",
+        "UNESCO"
+      ],
+      "answer_zh": "这栋建筑是万里茶道的重要遗存。报道记载它于2019年列入《中国世界文化遗产预备名单》，2021年列为湖北省文物保护单位。预备名单和正式世界遗产名录有别。",
+      "answer_en": "The building is a reminder of the historic tea trade route. It was added to China’s tentative World Heritage list in 2019 and received provincial protection in 2021. A tentative listing does not confer World Heritage status.",
+      "source_ids": [
+        "WH1",
+        "WH2"
+      ]
+    },
+    {
+      "id": "F06",
+      "topic": "周边",
+      "kind": "public_fact",
+      "label_zh": "公开资料",
+      "label_en": "Public source",
+      "keywords_zh": [
+        "大巴公",
+        "小巴公",
+        "哪一边",
+        "哪条路"
+      ],
+      "keywords_en": [
+        "two sections",
+        "which side",
+        "Lihuangpi",
+        "Lanling"
+      ],
+      "answer_zh": "靠兰陵路的一侧叫“大巴公”，靠黎黄陂路的一侧叫“小巴公”。",
+      "answer_en": "The section known as Da Bagong faces Lanling Road. Xiao Bagong faces Lihuangpi Road.",
+      "source_ids": [
+        "WH2"
+      ]
+    },
+    {
+      "id": "F07",
+      "topic": "历史",
+      "kind": "public_fact",
+      "label_zh": "公开报道",
+      "label_en": "Public report",
+      "keywords_zh": [
+        "修缮",
+        "翻修",
+        "修旧如旧",
+        "修复",
+        "老楼梯",
+        "旧楼梯",
+        "木楼梯",
+        "砖墙",
+        "清水墙",
+        "老红砖"
+      ],
+      "keywords_en": [
+        "restoration",
+        "renovation",
+        "original bricks",
+        "old staircase",
+        "restored",
+        "renovated",
+        "wooden staircases"
+      ],
+      "answer_zh": "工匠逐块检查、修补约56万块红砖，保留原有的10座木楼梯，按原样补做缺失的雕花。门窗五金件参照现场原件在上海定制。",
+      "answer_en": "Restorers worked on about 560,000 red bricks and kept all ten original wooden staircases. They recreated missing carvings and commissioned matching door and window fittings in Shanghai.",
+      "source_ids": [
+        "WH1",
+        "WH2"
+      ]
+    },
+    {
+      "id": "F08",
+      "topic": "周边",
+      "kind": "public_fact",
+      "label_zh": "公开报道",
+      "label_en": "Public report",
+      "keywords_zh": [
+        "展览馆",
+        "展厅",
+        "博物馆",
+        "看展",
+        "茶道展",
+        "参观",
+        "对外开放"
+      ],
+      "keywords_en": [
+        "museum",
+        "exhibition",
+        "gallery",
+        "visiting hours",
+        "visitor access",
+        "non-guests",
+        "public access"
+      ],
+      "answer_zh": "2024年12月开业报道说，万里茶道展览馆在大巴公一楼中庭，当时可预约参观，酒店区仅限住客。非住客请先向酒店核实当日开放范围、时间和预约方式，不能保证入内。",
+      "answer_en": "The December 2024 report placed the Tea Road exhibition in Da Bagong’s ground-floor courtyard. Visits were by reservation and the hotel area was for guests only. If you’re not staying, check today’s access, hours and booking arrangements with the hotel before visiting.",
+      "source_ids": [
+        "WH2"
+      ]
+    },
+    {
+      "id": "F09",
+      "topic": "历史",
+      "kind": "public_fact",
+      "label_zh": "公开资料",
+      "label_en": "Public source",
+      "keywords_zh": [
+        "几间客房",
+        "多少间房",
+        "多少间客房",
+        "多少客房",
+        "客房数量",
+        "客房面积"
+      ],
+      "keywords_en": [
+        "how many rooms",
+        "how many guest rooms",
+        "room count",
+        "size of the rooms",
+        "room sizes"
+      ],
+      "answer_zh": "2024年12月的开业报道介绍了45间客房，面积约45至170平方米。当前可订房型、面积与房价请向前台核实。",
+      "answer_en": "The December 2024 opening report described 45 rooms, ranging from 45 to 170 square metres. Please ask the front desk about current room options and rates.",
+      "source_ids": [
+        "WH2"
+      ]
+    },
+    {
+      "id": "F10",
+      "topic": "周边",
+      "kind": "local_tip",
+      "label_zh": "街区建议",
+      "label_en": "Local tip",
+      "keywords_zh": [
+        "拍照",
+        "机位",
+        "打卡",
+        "外景",
+        "摄影"
+      ],
+      "keywords_en": [
+        "photo spot",
+        "photography",
+        "take pictures",
+        "red-brick corner"
+      ],
+      "answer_zh": "拍外景可沿黎黄陂路走到巴公房子前，在人行区域取景，把红砖转角和圆形穹顶放在同一画面。请勿占道或拍进客房，进入中庭、露台或室内前先问酒店。",
+      "answer_en": "For an exterior photo, approach along Lihuangpi Road and frame the red-brick corner and dome from the pavement. Keep the walkway clear, respect guests’ privacy and ask permission before entering a courtyard, terrace or interior.",
+      "source_ids": [
+        "WH2",
+        "WH4"
+      ]
+    },
+    {
+      "id": "F11",
+      "topic": "周边",
+      "kind": "public_fact",
+      "label_zh": "公开报道",
+      "label_en": "Public report",
+      "keywords_zh": [
+        "酒店全名",
+        "英文名",
+        "巴公邸和巴公房子",
+        "酒店叫什么"
+      ],
+      "keywords_en": [
+        "hotel name",
+        "same place",
+        "Hotel Banov Townscape Wuhan",
+        "Chinese name"
+      ],
+      "answer_zh": "巴公房子是老楼的名字。修缮后，这里开设了武汉风貌巴公邸酒店，英文名 Hotel Banov Townscape Wuhan。查建筑故事可搜“巴公房子”，订房可用酒店全名。",
+      "answer_en": "Bagong House is the historic building. Its restored interiors now house Hotel Banov Townscape Wuhan (武汉风貌巴公邸酒店). Use the hotel name for bookings and “Bagong House” for the building’s history.",
+      "source_ids": [
+        "WH2",
+        "TRIP"
+      ]
+    }
+  ],
+  "reviewed_on": "2026-12-18",
+  "hotel": {
+    "name_zh": "武汉风貌巴公邸酒店",
+    "name_en": "Hotel Banov Townscape Wuhan",
+    "address_zh": "武汉市江岸区洞庭街73号",
+    "address_en": "73 Dongting Street, Jiang’an District, Wuhan",
+    "phone": "027-59325588",
+    "phone_international": "+86 27 5932 5588",
+    "source_ids": [
+      "MAP",
+      "CTRIP",
+      "TRIP"
+    ]
+  }
+}

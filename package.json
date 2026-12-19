@@ -1,0 +1,17 @@
+{
+  "name": "bagong-house-guest-guide",
+  "version": "2.0.0",
+  "description": "Bilingual guide to Bagong House, Hotel Banov Townscape Wuhan and its neighbourhood, with a local demonstration desk",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs --port 8032",
+    "test": "node tests/qa.mjs && node tests/holdout.mjs && node tests/parity.mjs && node tests/time-context.mjs && node tests/natural.mjs && node tests/site-dialogue.mjs && node tests/api.mjs",
+    "test:browser": "npm run evidence:unit && node tests/browser.mjs && node tests/time-browser.mjs && node tests/independent-d.mjs",
+    "test:unit": "node tests/qa.mjs && node tests/holdout.mjs && node tests/parity.mjs && node tests/time-context.mjs && node tests/natural.mjs && node tests/site-dialogue.mjs",
+    "evidence:unit": "node tests/qa.mjs --save && node tests/holdout.mjs --save && node tests/parity.mjs --save && node tests/time-context.mjs --save && node tests/natural.mjs --save && node tests/site-dialogue.mjs --save"
+  }
+}

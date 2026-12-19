@@ -4,7 +4,13 @@ cd /d "%~dp0"
 chcp 65001 >nul
 where.exe node.exe >nul 2>nul
 if errorlevel 1 (
-  echo Node.js 18 or newer is required. Install Node.js and reopen this file.
+  echo Node.js 22.13 or newer is required. Install Node.js and reopen this file.
+  pause
+  exit /b 1
+)
+node.exe --no-warnings -e "require('node:sqlite')" 2>nul
+if errorlevel 1 (
+  echo Node.js 22.13 or newer with SQLite is required.
   pause
   exit /b 1
 )

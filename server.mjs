@@ -1,9 +1,10 @@
-// A local demo desk. No framework, database, cloud API, raw message logging or file upload.
+// Local anonymous tickets only. Guest questions, PINs and access tokens never enter SQLite.
 import http from 'node:http';
-import {readFileSync} from 'node:fs';
-import {randomBytes,timingSafeEqual} from 'node:crypto';
+import {mkdirSync,readFileSync} from 'node:fs';
+import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
+import {DatabaseSync} from 'node:sqlite';
 import {fileURLToPath} from 'node:url';
-import {resolve} from 'node:path';
+import {dirname,resolve} from 'node:path';
 import {spawn} from 'node:child_process';
 import {looksSensitive} from './web/privacy.mjs';
 
@@ -41,16 +42,67 @@ function send(res,status,data,type='application/json') {
   res.writeHead(status,{...headers,'Content-Type':['image/jpeg','image/png'].includes(type)?type:type+'; charset=utf-8'}); res.end(out);
 }
 
-export function createGuide(){
+function openTickets(filename){
+  if(filename!==':memory:')mkdirSync(dirname(filename),{recursive:true,mode:0o700});
+  const db=new DatabaseSync(filename);
+  db.exec(`
+    PRAGMA busy_timeout=4000;
+    PRAGMA secure_delete=ON;
+    CREATE TABLE IF NOT EXISTS tickets(
+      id TEXT PRIMARY KEY, owner_hash TEXT NOT NULL UNIQUE, category TEXT NOT NULL,
+      lang TEXT NOT NULL CHECK(lang IN ('zh','en')),
+      state TEXT NOT NULL CHECK(state IN ('waiting','accepted','replied')),
+      created INTEGER NOT NULL, updated INTEGER NOT NULL, accepted INTEGER, reply TEXT
+    ) STRICT;
+    CREATE INDEX IF NOT EXISTS by_updated ON tickets(updated);
+  `);
+  const select='SELECT id,category,lang,state,created,updated,accepted,reply FROM tickets';
+  const byOwner=db.prepare(select+' WHERE owner_hash=?');
+  const byId=db.prepare(select+' WHERE id=?');
+  const list=db.prepare(select+' ORDER BY created DESC');
+  const insert=db.prepare(`INSERT INTO tickets(id,owner_hash,category,lang,state,created,updated)
+      SELECT ?,?,?,?,'waiting',?,? WHERE (SELECT count(*) FROM tickets)<250
+      ON CONFLICT DO NOTHING`);
+  const claim=db.prepare("UPDATE tickets SET state='accepted',accepted=?,updated=? WHERE id=? AND state='waiting'");
+  const reply=db.prepare("UPDATE tickets SET state='replied',reply=?,updated=? WHERE id=? AND state='accepted'");
+  const purge=db.prepare('DELETE FROM tickets WHERE updated <= ?');
+  const end=db.prepare('DELETE FROM tickets WHERE owner_hash=?');
+  function ticket(row){
+    if(!row)return null;
+    if(row.reply===null)delete row.reply;
+    if(row.accepted===null)delete row.accepted;
+    return row;
+  }
+  return {
+    byOwner:key=>ticket(byOwner.get(key)),
+    get:id=>typeof id==='string'?ticket(byId.get(id)):null,
+    list:()=>list.all().map(ticket),
+    request(owner,category,lang){
+      const now=Date.now();
+      for(let attempt=0;attempt<3;attempt++){
+        insert.run('BG-'+randomBytes(4).toString('hex').toUpperCase(),owner,category,lang,now,now);
+        const current=byOwner.get(owner);
+        if(current)return ticket(current);
+      }
+      return null;
+    },
+    claim(id){const now=Date.now();claim.run(now,now,id)},
+    reply:(id,text)=>reply.run(text,Date.now(),id),
+    end:key=>end.run(key), expire:before=>purge.run(before),
+    reset:()=>db.exec('DELETE FROM tickets'), close:()=>db.close()
+  };
+}
+
+export function createGuide({database=':memory:'}={}){
   const pin=randomBytes(5).toString('hex').toUpperCase();
-  const tickets=new Map(), owners=new Map(), staff=new Map();
+  const tickets=openTickets(database), staff=new Map();
   let failed=[];
-  function remove(id){tickets.delete(id); for(const [k,v] of owners) if(v===id) owners.delete(k)}
   const expire=()=>{
     const before=Date.now()-2*3600000;
-    for(const [k,v] of tickets)if(v.updated<before) remove(k);
+    tickets.expire(before);
     for(const [k,v] of staff)if(v<before)staff.delete(k);
   };
+  expire();
   async function api(req) {
     const path=req.url;
     expire();
@@ -70,44 +122,38 @@ export function createGuide(){
     if(['/api/request','/api/status','/api/end'].includes(path)){
       if(!auth.startsWith('g_')) fail(403,'role');
       const data=await body(req);
-      const current=tickets.get(owners.get(auth));
+      const owner=createHash('sha256').update(auth).digest('hex');
       if(path==='/api/request'){
         checkKeys(data,['category','lang']);
         if(!cats.has(data.category)||!['zh','en'].includes(data.lang))fail(400,'category');
-        if(current)return {ticket:current};
-        if(tickets.size>=250)fail(429,'capacity');
-        let id;
-        do{id='BG-'+randomBytes(4).toString('hex').toUpperCase()}while(tickets.has(id));
-        const now=Date.now();
-        const ticket={id,category:data.category,lang:data.lang,state:'waiting',created:now,updated:now};
-        tickets.set(id,ticket);owners.set(auth,id);
+        const ticket=tickets.request(owner,data.category,data.lang);
+        if(!ticket)fail(429,'capacity');
         return {ticket};
       }
       checkKeys(data,[]);
       if(path==='/api/end'){
-        if(current)remove(current.id);return {ended:true};
+        tickets.end(owner);return {ended:true};
       }
-      return {ticket:current??null};
+      return {ticket:tickets.byOwner(owner)};
     }
     if(!staff.has(auth))fail(403,'role');
     const data=await body(req);
+    if(!staff.has(auth))fail(403,'role');
     if(path==='/api/logout'){checkKeys(data,[]);staff.delete(auth);return {done:true}}
     if(path==='/api/list'){
-      checkKeys(data,[]);return {tickets:[...tickets.values()].sort((a,b)=>b.created-a.created)};
+      checkKeys(data,[]);return {tickets:tickets.list()};
     }
     if(path==='/api/reset'){
       checkKeys(data,['confirm']); if(data.confirm!=='reset-demo')fail(400,'confirm');
-      tickets.clear();owners.clear();return {reset:true};
+      tickets.reset();return {reset:true};
     }
     if(!['/api/reply','/api/claim'].includes(path))fail(404,'route');
     checkKeys(data,path==='/api/reply'?['id','text']:['id']);
+    if(path==='/api/claim' && typeof data.id==='string')tickets.claim(data.id);
     const ticket=tickets.get(data.id);
     if(!ticket)fail(404,'gone');
     if(path==='/api/claim'){
       if(ticket.state==='replied')fail(409,'replied');
-      if(ticket.state==='waiting'){
-        ticket.state='accepted';ticket.accepted=ticket.updated=Date.now();
-      }
       return {ticket};
     }
     if(ticket.state==='waiting')fail(409,'claim');
@@ -115,11 +161,11 @@ export function createGuide(){
     const reply=data.text.trim();
     if(!reply || reply.length>420 || /[\u0000-\u0008\u000B-\u001F\u007F]/u.test(reply))fail(400,'payload');
     if(looksSensitive(reply))fail(422,'sensitive');
-    if(ticket.state==='replied'){
-      if(ticket.reply===reply)return {ticket};
-      fail(409,'replied');
-    }
-    ticket.reply=reply;ticket.state='replied';ticket.updated=Date.now();return {ticket};
+    tickets.reply(data.id,reply);
+    const saved=tickets.get(data.id);
+    if(!saved)fail(404,'gone');
+    if(saved.reply!==reply)fail(409,'replied');
+    return {ticket:saved};
   }
   const server=http.createServer({requestTimeout:6000,headersTimeout:6000},async(req,res)=>{
     try{
@@ -139,29 +185,35 @@ export function createGuide(){
     }
   });
   server.on('clientError',(_,socket)=>socket.destroy());
-  const timer=setInterval(expire,60_000);timer.unref();server.on('close',()=>clearInterval(timer));
+  const timer=setInterval(()=>{
+    try{expire()}catch{console.warn('工单清理暂时失败，稍后重试。')}
+  },60_000);
+  timer.unref();server.once('close',()=>{clearInterval(timer);tickets.close()});
   return {server,pin};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const args=process.argv.slice(2);
   let port=Number(args.includes('--port')?args[args.indexOf('--port')+1]:process.env.PORT||8032);
   if(!Number.isInteger(port)||port<1024||port>65535)throw Error('Invalid port');
-  const {server,pin}=createGuide();
-  // Match the standalone Windows launcher's reserved fallback ports.
   const fallback=port===8032?[9032,9132,9232]:[];
+  const database=fileURLToPath(new URL('./runtime/desk.sqlite',import.meta.url));
+  if(args.includes('--init-db')){
+    openTickets(database).close();
+    console.log('SQLite 工单库已就绪。');
+    process.exit(0);
+  }
+  const {server,pin}=createGuide({database});
   server.on('error',e=>{
     if(e.code==='EADDRINUSE'&&fallback.length){
-      console.warn('Port '+port+' is busy. Trying another guest guide port.');
       port=fallback.shift();
-      server.listen(port,'127.0.0.1');
-      return;
+      return server.listen(port,'127.0.0.1');
     }
     console.error(e.code==='EADDRINUSE'?'Port '+port+' is busy. Run node server.mjs --port <free port>.':'Start failed: '+e.code);
     process.exitCode=1;
   });
-  server.once('listening',()=>{
+  server.listen(port,'127.0.0.1',()=>{
     const url='http://127.0.0.1:'+port;
-    console.log('\n  BAGONG HOUSE   /   32   ·   本地演示\n\n  住客 Guest   '+url+'/\n  前台 Desk    '+url+'/desk\n  本次前台口令 Desk PIN   '+pin+'\n\n  口令仅交给前台操作者。按 Ctrl+C 结束并清空工单。\n');
+    console.log('\n  BAGONG HOUSE   /   32   ·   本地演示\n\n  住客 Guest   '+url+'/\n  前台 Desk    '+url+'/desk\n  本次前台口令 Desk PIN   '+pin+'\n\n  口令仅交给前台操作者。工单两小时过期，复位可立即清空。按 Ctrl+C 结束服务。\n');
     if(args.includes('--open')&&process.platform==='win32'){
       for(const path of ['/desk','/']) {
         const child=spawn('rundll32.exe',['url.dll,FileProtocolHandler',url+path],{windowsHide:true,detached:true,stdio:'ignore'});
@@ -169,5 +221,4 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
       }
     }
   });
-  server.listen(port,'127.0.0.1');
 }
